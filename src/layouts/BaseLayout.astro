@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: unknown;
+}
+
+const {
+  title = "Learn how AI works, an interactive course | ai.davidloor.com",
+  description = "A free, hands-on mini-course on how AI and large language models actually work. Play with a tokenizer, a real LLM, temperature, embeddings, and more.",
+  current,
+  ogImage = "/og-default.svg",
+  ogType = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props as Props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://ai.davidloor.com");
+const ogImageURL = new URL(ogImage, Astro.site ?? "https://ai.davidloor.com");
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL.href} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#3a73f5" />
+  <meta name="author" content="David Loor" />
+  <meta name="generator" content={Astro.generator} />
+
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonicalURL.href} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageURL.href} />
+  <meta property="og:site_name" content="ai.davidloor.com" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL.href} />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="ai.davidloor.com" href="/rss.xml" />
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" />
+
+  {jsonLd && (
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  )}
+</head>
+<body>
+  <Nav current={current} />
+  <main>
+    <slot />
+  </main>
+  <footer class="max-w-5xl mx-auto px-5 py-12 text-sm text-ink/60">
+    <p>Made with curiosity by <a class="font-bold text-brand-700 hover:underline" href="https://davidloor.com" rel="author">David Loor</a>. Free, open, ad-free.</p>
+  </footer>
+</body>
+</html>

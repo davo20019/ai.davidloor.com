@@ -1,0 +1,95 @@
+---
+title: "Embeddings: turning meaning into numbers"
+summary: How an AI knows that "dog" and "puppy" are friends, but "dog" and "spaceship" are not.
+module: 2
+order: 4
+minutes: 6
+---
+import EmbeddingMap from "../../components/interactive/EmbeddingMap.tsx";
+import CosineSimilarityLab from "../../components/interactive/CosineSimilarityLab.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## The big question
+
+How does an AI "know" that **dog** and **puppy** mean similar things, but **dog** and **spaceship** don't?
+
+It cheats, with numbers.
+
+## Each word gets coordinates
+
+When the AI sees a word (or sentence), it turns it into a list of numbers. Like a secret code. A typical code has **768 numbers** in it. You can imagine each word as a point floating in a giant 768-dimensional space.
+
+Words with similar meanings end up **close together** in that space. Words with different meanings sit **far apart**.
+
+These lists of numbers are called **embeddings**.
+
+## Why is this magical?
+
+Because now "similar meaning" becomes "close in space", and computers are *really* good at measuring distance.
+
+Embeddings power:
+
+- **Search**: Google can find a page about "puppy training" even if you typed "how to teach my baby dog."
+- **Recommendations**: Spotify knows two songs feel similar even if they share zero words.
+- **Chatbot memory**: when an AI "remembers" what you said, it often uses embeddings.
+
+## How "close" is measured
+
+The trick we use to measure closeness is called **cosine similarity**. Don't worry about the name. It just compares two of those long number lists and gives you back a single score:
+
+- **+1** means *almost identical meaning*.
+- **0** means *totally unrelated*.
+- **−1** means *opposite meaning*.
+
+Pick any two sources below. We turn each one into its embedding (a real list of numbers from a real model), and then compute the similarity score. Try comparing a roller coaster review with itself, then with a cookie recipe.
+
+<CosineSimilarityLab client:visible />
+
+## See it in 2D
+
+You can't *draw* 768 dimensions. But you can squish them down to 2 with math (PCA), and watch how words cluster.
+
+Try it. Add a few words. The picture should look like clouds, animals near animals, vehicles near vehicles, feelings near feelings.
+
+<EmbeddingMap client:visible />
+
+### Things to try
+
+- "dog", "cat", "wolf" vs "car", "truck", "bus", two clouds.
+- Add "puppy" near the dog cloud. Watch it land where you'd expect.
+- Add "happy", "sad", "angry", emotions form their own cluster.
+
+<Quiz
+  client:visible
+  slug="07-embeddings"
+  questions={[
+    {
+      prompt: "An embedding is…",
+      choices: [
+        "A list of numbers that represents meaning",
+        "A type of database",
+        "A web search",
+        "A short prompt",
+      ],
+      correctIndex: 0,
+      explain: "Embeddings turn text into long lists of numbers where 'similar' = 'close.'",
+    },
+    {
+      prompt: "Why are embeddings useful?",
+      choices: [
+        "They make computers run faster",
+        "They turn 'similar meaning' into 'short distance,' which computers can measure",
+        "They translate to French",
+        "They save storage",
+      ],
+      correctIndex: 1,
+      explain: "Once meaning is geometry, distance lets the computer 'understand' similarity.",
+    },
+    {
+      prompt: "Where might embeddings be used?",
+      choices: ["Search", "Recommendations", "AI memory", "All of the above"],
+      correctIndex: 3,
+      explain: "Embeddings are everywhere modern AI needs to compare meaning.",
+    },
+  ]}
+/>

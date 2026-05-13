@@ -1,0 +1,68 @@
+---
+title: "Tokens: the puzzle pieces of language"
+summary: AIs don't see letters or whole words. They see "tokens." Let's break some.
+module: 2
+order: 1
+minutes: 5
+---
+import Tokenizer from "../../components/interactive/Tokenizer.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## A weird truth
+
+When you read this sentence, you see **letters** grouped into **words**.
+
+When an AI reads it, it doesn't see letters *or* words. It sees **tokens**: chunks that are sometimes whole words, sometimes pieces of words, and sometimes just a space and a comma.
+
+## Try it yourself
+
+Type anything in the box. Each colored piece is one token, with its secret ID number underneath.
+
+<Tokenizer client:visible />
+
+### Things to notice
+
+- Common words like **"the"** are usually *one* token.
+- Rare or long words like **"antidisestablishmentarianism"** get chopped into *many* tokens.
+- A space and a word stick together: `" cat"` is often one token.
+- Numbers, emoji, and weird characters can each be their own token.
+
+## Why does this matter?
+
+Because AI models are paid (and limited) by *tokens*, not words.
+
+- A short kid's poem might be 60 tokens.
+- A long school essay might be 1,000 tokens.
+- An LLM might be able to "hold in mind" 100,000 tokens at a time, like a really big notebook.
+
+It also explains weird mistakes. If you ask an AI "How many letters R are in 'strawberry'?" it sometimes gets it wrong, because it doesn't really see letters. It sees **token chunks**. (Try it!)
+
+<Quiz
+  client:visible
+  slug="04-tokens"
+  questions={[
+    {
+      prompt: "Which is closest to the truth about how an AI 'sees' text?",
+      choices: ["One letter at a time", "One token (chunk) at a time", "One whole sentence at a time", "It sees the screen like we do"],
+      correctIndex: 1,
+      explain: "An LLM reads text as tokens, chunks that are sometimes whole words, sometimes pieces.",
+    },
+    {
+      prompt: "A long, rare word usually becomes…",
+      choices: ["One token", "Zero tokens", "Several tokens", "An emoji"],
+      correctIndex: 2,
+      explain: "Rare or long words get split into several pieces because the AI hasn't seen them as a whole.",
+    },
+    {
+      prompt: "Why does an AI sometimes miscount letters in a word?",
+      choices: [
+        "It is lazy",
+        "It doesn't see individual letters, only token chunks",
+        "It only knows numbers",
+        "It can't read English",
+      ],
+      correctIndex: 1,
+      explain: "Letters are hidden inside tokens, so counting letters is surprisingly hard for an LLM.",
+    },
+  ]}
+/>

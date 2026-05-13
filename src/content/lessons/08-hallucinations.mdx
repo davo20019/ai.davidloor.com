@@ -1,0 +1,93 @@
+---
+title: "Hallucinations: when AI sounds confident but is wrong"
+summary: The most important AI failure mode, explained. Spot one yourself.
+module: 3
+order: 1
+minutes: 6
+---
+import Playground from "../../components/interactive/Playground.tsx";
+import HallucinationSpotter from "../../components/interactive/HallucinationSpotter.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## A weird-but-true thing
+
+An LLM never says "I don't know" the way a person does. It's a next-word-guesser, and it will *always* produce more words.
+
+So when it doesn't actually know something, it will sometimes **make it up**. Smoothly. Confidently. With invented details. This is called a **hallucination**.
+
+## Why does this happen?
+
+Remember: the model learned to predict what *sounds right*, not to check what *is right*. So:
+
+- It might invent a book title that doesn't exist, because that title *sounds plausible*.
+- It might quote a fake scientist with a real-sounding name.
+- It might give you confident, totally wrong math.
+
+The model isn't lying. It doesn't *know* it's lying. It's a sophisticated improviser.
+
+## How to spot a hallucination
+
+Three signs to watch for:
+
+1. **Specific facts that are easy to check**: names, dates, numbers, quotes. Always verify.
+2. **Suspicious confidence on a niche topic.** If you ask about your tiny hometown's mayor, the AI may just make up a name.
+3. **It mixes real and fake.** Hallucinations are sneakiest when the surrounding facts are correct.
+
+## Spot the hallucination
+
+Below, an AI made three claims on a topic. Two are real. One is invented. Which one is the lie?
+
+<HallucinationSpotter client:visible />
+
+## Now try it on real AI
+
+Ask the AI about something *very* specific that you can verify, your school, a small business in your town, an obscure book. See if it invents details.
+
+(Sometimes it will say "I'm not sure." That's good. Sometimes it'll confidently make it up. That's the hallucination.)
+
+<Playground client:visible />
+
+## Golden rule
+
+> **Trust the AI for shape, not for fact.**
+> Use it to brainstorm, summarize, and explore. Double-check anything that matters, dates, names, sources, math.
+
+<Quiz
+  client:visible
+  slug="08-hallucinations"
+  questions={[
+    {
+      prompt: "What is an 'AI hallucination'?",
+      choices: [
+        "The AI seeing pictures",
+        "The AI confidently giving information that is wrong or made up",
+        "A computer virus",
+        "When the AI shuts down",
+      ],
+      correctIndex: 1,
+      explain: "An LLM that's missing real info will sometimes invent plausible-sounding details.",
+    },
+    {
+      prompt: "Why does an LLM hallucinate?",
+      choices: [
+        "It got tired",
+        "It learned to predict what sounds right, not check what is right",
+        "It hates humans",
+        "It ran out of memory",
+      ],
+      correctIndex: 1,
+      explain: "Prediction ≠ verification. The model is optimizing for fluent next words.",
+    },
+    {
+      prompt: "Best way to protect yourself from hallucinations?",
+      choices: [
+        "Never use AI",
+        "Always trust the AI",
+        "Verify any specific facts the AI gives you (names, dates, numbers)",
+        "Ask it twice",
+      ],
+      correctIndex: 2,
+      explain: "Use the AI to draft and explore, then check facts against a real source.",
+    },
+  ]}
+/>

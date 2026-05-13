@@ -1,0 +1,115 @@
+---
+title: "Temperature: the AI's dice"
+summary: Why the same question can get different answers. Turn the dial yourself.
+module: 2
+order: 3
+minutes: 7
+---
+import TemperatureDemo from "../../components/interactive/TemperatureDemo.tsx";
+import SamplingControls from "../../components/interactive/SamplingControls.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## The AI rolls dice
+
+Remember how an LLM picks the next word? It doesn't usually pick *the* most likely word, it picks *a* likely word, weighted by how likely it is. That's a small dice roll.
+
+**Temperature** is a number that controls how spicy that dice roll is.
+
+- **Low** temperature (near 0): always pick the safest, most boring word. Same answer every time.
+- **Medium** (around 0.7): a little variety. Feels human.
+- **High** (1.0 and up): chaos. Creative, weird, sometimes off the rails.
+
+## See it for yourself
+
+Move the slider. Hit the button. The exact same question runs three times. Watch the answers stay the same at low temperature and explode at high temperature.
+
+<TemperatureDemo client:visible />
+
+## Two more dials: top-k and top-p
+
+Temperature changes *how* the dice are rolled. **top-k** and **top-p** change *which words are even allowed in the bag* before the roll.
+
+- **top-k** = *"only consider the top **k** most likely words."* If top-k is 5, the model picks only from its 5 best candidates, no matter how many it was thinking about.
+- **top-p** (also called **nucleus sampling**) = *"only consider the smallest group of words whose chances **add up to p**."* If top-p is 0.90, the model keeps just enough top candidates that together they cover 90% of the chance, and ignores the long tail.
+
+In other words: temperature controls the *shape* of the dice, top-k and top-p control the *size of the dice*.
+
+### Why have both?
+
+- **top-k** is simple, but it doesn't care about whether the top words are super confident or super uncertain. 5 candidates is 5 candidates.
+- **top-p** is smarter. If the model is *very sure* the next word is "Paris," top-p shrinks the choice down to one almost automatically. If the model is unsure, top-p lets in more options.
+
+Most AI apps use temperature *plus* top-p. Some also add top-k as a hard cap on the wildest tail.
+
+### Try it
+
+Below is what the AI sees as the top 12 candidates for "The cat sat on the ___." Slide the dials. Watch which words stay in the bag.
+
+<SamplingControls client:visible />
+
+## Why this matters
+
+- When you want a **fact**, pick low temperature *and* a small top-p. Less wandering.
+- When you want a **poem** or **brainstorming**, pick a higher temperature *and* a wider top-p. More fun.
+- Temperature is *not* the same as "smartness." A high-temperature answer isn't smarter, just rarer.
+
+## A surprising side effect
+
+Because of the dice roll, an LLM can give a confident answer that's *almost right but slightly wrong*. It rolled a 5 when 6 was the truth. This is one of the things that makes hallucinations possible, coming up in Lesson 8.
+
+<Quiz
+  client:visible
+  slug="06-temperature"
+  questions={[
+    {
+      prompt: "What does temperature control?",
+      choices: [
+        "How fast the model runs",
+        "How creative or random the next word pick is",
+        "How long the answer is",
+        "The model's mood",
+      ],
+      correctIndex: 1,
+      explain: "Temperature changes how random vs. predictable each next-word choice is.",
+    },
+    {
+      prompt: "You want the AI to give you the capital of France. Best temperature?",
+      choices: ["0 (very low)", "1.5 (very high)", "It doesn't matter", "Negative"],
+      correctIndex: 0,
+      explain: "Low temperature gives the safest, most consistent answer. Perfect for facts.",
+    },
+    {
+      prompt: "What does top-k do?",
+      choices: [
+        "Sets how long the answer can be",
+        "Limits the choice to the top k most likely next words",
+        "Changes the speed of the model",
+        "Sets the temperature automatically",
+      ],
+      correctIndex: 1,
+      explain: "top-k caps the candidate pool. Smaller k = safer answer.",
+    },
+    {
+      prompt: "What does top-p (nucleus sampling) do?",
+      choices: [
+        "Keeps the smallest group of top candidates whose chances add up to p",
+        "Sets the model's mood",
+        "Sets the model's training data",
+        "Same as top-k, just renamed",
+      ],
+      correctIndex: 0,
+      explain: "top-p adapts: a confident model uses few words, an unsure model uses more.",
+    },
+    {
+      prompt: "Why might the same question give two different answers?",
+      choices: [
+        "Because the AI got bored",
+        "Because the dice rolled differently each time",
+        "Because the internet changed",
+        "Because someone edited the model",
+      ],
+      correctIndex: 1,
+      explain: "Next-word picks are randomized, so each run can land on different words.",
+    },
+  ]}
+/>

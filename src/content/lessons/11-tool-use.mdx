@@ -1,0 +1,85 @@
+---
+title: "Tool use: giving the AI hands"
+summary: An LLM by itself can only talk. Tool use is what lets it do things like check the weather or do real math.
+module: 4
+order: 1
+minutes: 6
+---
+import ToolUseDemo from "../../components/interactive/ToolUseDemo.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## The problem with a pure LLM
+
+An LLM, all by itself, is a brilliant talker locked in a soundproof room. It can write a sonnet. It can't tell you today's weather. It can't multiply 47 × 312 reliably. It can't open your email.
+
+That's because it has no way to *reach* anything. It just produces words.
+
+## Enter "tools"
+
+The fix is simple. We hand the LLM a menu of little programs (called **tools** or **functions**) it can ask us to run. Each tool has:
+
+- A **name** (like `get_weather` or `calculator`).
+- A short **description** of what it does.
+- A list of **inputs** it needs.
+
+When the model decides a tool would help, it doesn't run it. It just *asks*, with a structured request like `get_weather(city="Tokyo")`. Your code runs the tool, sends the answer back, and the model continues with that new information.
+
+This back-and-forth has two common names you'll hear: **tool use** and **function calling**. Same thing.
+
+## See the loop
+
+Click through one of these. Each step shows what the model decided, what the tool returned, and how the final answer was built.
+
+<ToolUseDemo client:visible />
+
+## What changed in 2026
+
+Tool use exploded once models got really good at picking the right tool with the right inputs. Three highlights:
+
+- **Parallel calls.** Today's Claude, GPT, and Gemini models can ask for several tools at once. If you say "what's the weather in London and New York?", the model fires two weather lookups side-by-side instead of one after the other.
+- **MCP, the "USB-C for AI."** [Model Context Protocol](https://modelcontextprotocol.io) is an open standard that lets any AI plug into any tool without custom code. Anthropic started it; OpenAI, Google, and many others now support it. There are already thousands of free MCP "plugins" for things like Google Drive, GitHub, and databases.
+- **Tool search.** Some models can now *search* a giant catalog of tools to find the right one for the job, instead of being handed a tiny fixed menu.
+
+## Why it matters
+
+Tool use is the bridge between "AI that talks" and "AI that gets things done." Almost every flashy AI app you've seen in 2026, from coding assistants to research helpers to shopping bots, is really just an LLM with the right set of tools wired up.
+
+<Quiz
+  client:visible
+  slug="11-tool-use"
+  questions={[
+    {
+      prompt: "What does 'tool use' let an LLM do?",
+      choices: [
+        "Run faster",
+        "Call little programs to fetch info or take actions",
+        "Read your mind",
+        "Train itself",
+      ],
+      correctIndex: 1,
+      explain: "Tools give the LLM a menu of functions it can ask to run, so it can reach the outside world.",
+    },
+    {
+      prompt: "Who actually runs the tool?",
+      choices: [
+        "The model runs it directly",
+        "Your code runs it after the model asks; then it sends the result back",
+        "The internet runs it",
+        "Nobody, it's pretend",
+      ],
+      correctIndex: 1,
+      explain: "The model only asks. Your code is the one that executes the tool and returns the result.",
+    },
+    {
+      prompt: "What is MCP?",
+      choices: [
+        "A new chatbot",
+        "An open standard so any model can plug into any tool",
+        "A faster GPU",
+        "A type of prompt",
+      ],
+      correctIndex: 1,
+      explain: "Model Context Protocol is the open USB-C-style standard for connecting AI to tools and data.",
+    },
+  ]}
+/>

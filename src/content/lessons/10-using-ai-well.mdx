@@ -1,0 +1,94 @@
+---
+title: "Using AI well: when to trust it, when to double-check"
+summary: A short, practical guide to making AI your teammate, not your boss.
+module: 3
+order: 3
+minutes: 6
+---
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## The big idea
+
+The best way to use AI isn't to ask it for *the answer* and walk away. It's to use it as a really fast, slightly forgetful, very imaginative assistant, and stay in the driver's seat.
+
+## Five jobs AI is great at
+
+1. **Brainstorming.** Coming up with 20 ideas in 5 seconds.
+2. **Drafting.** A rough first version you can edit.
+3. **Explaining.** Re-explaining something in simpler words.
+4. **Summarizing.** Squeezing a long thing into a short thing.
+5. **Practicing.** A patient tutor that never gets tired of your questions.
+
+## Five jobs AI is bad at (right now)
+
+1. **Live facts.** It might not know what happened yesterday.
+2. **Counting and precise math.** It guesses; calculators don't.
+3. **Citing sources.** It can make up real-looking links.
+4. **Personal opinions.** Its "opinion" is just an average of everyone else's.
+5. **Being you.** Your taste, your voice, your judgment, those are yours.
+
+## A simple checklist before trusting an answer
+
+> ☐ Is this *checkable*? If yes, check it.
+> ☐ Would I be embarrassed if this turned out to be wrong?
+> ☐ Did the AI cite a source? If yes, did I open it?
+> ☐ Am I using the AI to *think faster*, or to *not think at all*?
+
+If the last box has you not thinking, pause. The AI is a tool. You are the toolmaker.
+
+## A scenario quiz
+
+<Quiz
+  client:visible
+  slug="10-using-ai-well"
+  questions={[
+    {
+      prompt: "You're writing a school report on your hometown's history. The AI gives you a date for when the town was founded. What should you do?",
+      choices: [
+        "Use it, the AI is usually right",
+        "Use it but double-check with a trusted source",
+        "Ignore it",
+        "Ask the AI three more times",
+      ],
+      correctIndex: 1,
+      explain: "Specific facts (especially local or niche ones) are exactly where hallucinations happen. Verify before you cite.",
+    },
+    {
+      prompt: "You need to multiply 7,419 × 312. Best move?",
+      choices: [
+        "Ask the AI and trust it",
+        "Use a calculator (or ask the AI to use one if it can)",
+        "Ask three different AIs",
+        "Estimate it",
+      ],
+      correctIndex: 1,
+      explain: "Math is exactly the kind of task a calculator is built for. LLMs guess digits.",
+    },
+    {
+      prompt: "You're stuck on a creative writing prompt and need ten ideas. Good or bad fit for AI?",
+      choices: [
+        "Bad, AI is creative-killer",
+        "Bad, you'll get bias",
+        "Great, brainstorming is one of its best skills",
+        "Only if you pay",
+      ],
+      correctIndex: 2,
+      explain: "Brainstorming many options is a perfect AI job, pick the ones you like and run with them.",
+    },
+    {
+      prompt: "The single best mindset for using AI well?",
+      choices: [
+        "AI is always right; just follow it",
+        "AI is never right; ignore it",
+        "AI is a fast assistant, I stay the thinker",
+        "AI is my friend who never lies",
+      ],
+      correctIndex: 2,
+      explain: "Treat AI like a brilliant intern: useful, fast, but needs your judgment on top.",
+    },
+  ]}
+/>
+
+## Almost done
+
+You've now got the core ideas down: tokens, prompts, temperature, embeddings, hallucinations, bias, and how to work *with* AI rather than against it. One module left, the part everyone is talking about in 2026: AI that doesn't just answer, but actually does things.

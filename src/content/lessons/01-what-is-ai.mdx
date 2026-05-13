@@ -1,0 +1,65 @@
+---
+title: What even is AI?
+summary: A friendly tour of what "AI" actually means, and what it doesn't.
+module: 1
+order: 1
+minutes: 4
+---
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## The very short answer
+
+**AI** stands for **Artificial Intelligence**. It's a name we give to computer programs that can do things that *feel* like thinking, like recognizing your face in a photo, finishing a sentence for you, or recommending what song to play next.
+
+The key word is *feel*. AI isn't really thinking the way you do. It's doing a *very* clever kind of pattern-matching.
+
+## A tiny analogy
+
+Imagine you read every book in the world's biggest library. Then someone says:
+
+> "Once upon a time, there was a brave little ____"
+
+You'd probably guess **dragon**, **bunny**, or **mouse**. You're not "thinking" hard, you're just remembering what *usually* comes next in stories like this.
+
+That's what most of today's AI does. It guesses what comes next based on a *huge* amount of stuff it has seen before.
+
+## AI is everywhere already
+
+- Your phone finds your friends in photos.
+- Apps suggest songs you'll probably like.
+- Some cars can park themselves.
+- Chatbots help you with homework or write a poem.
+
+All of these are "AI," and most of them use the same basic trick: *find patterns in tons of examples*.
+
+## What AI is **not**
+
+- It's not magic.
+- It doesn't really *know* things, it learned patterns about things.
+- It doesn't have feelings, even if it talks like it does.
+- It can be wrong, sometimes very confidently. (We'll see this for real in Lesson 8.)
+
+<Quiz
+  client:visible
+  slug="01-what-is-ai"
+  questions={[
+    {
+      prompt: "What does 'AI' stand for?",
+      choices: ["Automatic Internet", "Artificial Intelligence", "All Information", "Animated Images"],
+      correctIndex: 1,
+      explain: "Artificial Intelligence, programs that try to do tasks that feel like thinking.",
+    },
+    {
+      prompt: "What is the main trick most modern AI uses?",
+      choices: ["Reading minds", "Finding patterns in tons of examples", "Asking other AIs for help", "Random guessing"],
+      correctIndex: 1,
+      explain: "AI learns by spotting patterns in huge amounts of data, then using those patterns to predict.",
+    },
+    {
+      prompt: "Which of these is true?",
+      choices: ["AI always tells the truth", "AI has real feelings", "AI can be confidently wrong", "AI was invented last year"],
+      correctIndex: 2,
+      explain: "AI can sound very sure and still be wrong, we'll explore this in the 'hallucinations' lesson.",
+    },
+  ]}
+/>

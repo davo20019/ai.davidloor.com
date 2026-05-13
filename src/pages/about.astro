@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://ai.davidloor.com";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: `${site}/about`,
+  name: "About ai.davidloor.com",
+  description: "A tiny school for understanding how AI and large language models really work.",
+  author: { "@type": "Person", name: "David Loor", url: "https://davidloor.com" },
+  isPartOf: { "@id": `${site}/#website` },
+};
+---
+<BaseLayout
+  title="About | ai.davidloor.com"
+  description="A tiny, free school for understanding how AI and large language models really work. Built by David Loor."
+  current="about"
+  jsonLd={jsonLd}
+>
+  <article class="max-w-2xl mx-auto px-5 pt-16 pb-20 prose-kid">
+    <span class="kicker">About</span>
+    <h1 class="font-display text-5xl font-extrabold leading-tight mt-4">A tiny school for understanding AI.</h1>
+    <p class="mt-5 text-xl text-ink/70">
+      AI is everywhere now, but most people only see the magic, not the machinery. This site is a quick, friendly tour of the parts under the hood, with little demos you can play with.
+    </p>
+    <h2>Who it's for</h2>
+    <p>Curious beginners of any age, parents learning alongside their kids, and anyone who wants the basics without the buzzwords.</p>
+    <h2>How it works</h2>
+    <p>Lessons are just web pages. The live AI demos talk to a small language model hosted on Cloudflare's edge, no account, no API key, nothing to install. Your progress lives in your browser only.</p>
+    <h2>Made by</h2>
+    <p><a class="font-bold text-brand-700 hover:underline" href="https://davidloor.com" rel="author">David Loor</a>. Open source, made with care.</p>
+  </article>
+</BaseLayout>

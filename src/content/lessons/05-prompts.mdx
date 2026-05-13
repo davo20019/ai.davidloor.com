@@ -1,0 +1,65 @@
+---
+title: "Prompts: how to talk to an AI"
+summary: The way you ask is half the answer. Try it with a real model.
+module: 2
+order: 2
+minutes: 5
+---
+import Playground from "../../components/interactive/Playground.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## A prompt is just… what you say
+
+Your **prompt** is the words you type. The AI's reply is its best guess at what would come *next* if a smart, helpful person wrote a response.
+
+Because the AI is a "next-word guesser," small changes in *how* you ask change *what* you get. A lot.
+
+## Three rules of thumb
+
+1. **Be specific.** "Write something" → blah. "Write a two-sentence bedtime story about a lonely cloud" → cute.
+2. **Give it a job.** "You are a patient math tutor explaining to a curious kid" → way better answers.
+3. **Show, don't just tell.** Give an example of what you want.
+
+## Try it
+
+Type your own prompt below. The reply streams in word-by-word, that's literally the model picking the next word, over and over.
+
+<Playground client:visible />
+
+### Experiments to try
+
+- Same question, but ask for "in three bullet points."
+- Ask it to "explain to me like I'm five."
+- Ask it to "respond as a friendly pirate." (Then as a grumpy pirate.)
+
+The model doesn't *change*. Only your prompt does. And yet the answer is totally different. That's how powerful the words are.
+
+<Quiz
+  client:visible
+  slug="05-prompts"
+  questions={[
+    {
+      prompt: "What is a 'prompt'?",
+      choices: ["A bug report", "The words you give to the AI", "A password", "A type of model"],
+      correctIndex: 1,
+      explain: "A prompt is whatever you say to the AI, your input.",
+    },
+    {
+      prompt: "Which prompt will probably get a better answer?",
+      choices: [
+        "Tell me stuff",
+        "Write something",
+        "Explain photosynthesis to a curious kid in 3 sentences",
+        "?",
+      ],
+      correctIndex: 2,
+      explain: "Specific instructions, audience, and format usually beat vague ones.",
+    },
+    {
+      prompt: "If you give the AI an example of the kind of answer you want, that is called…",
+      choices: ["Tricking it", "Showing, not telling", "Bribing", "Resetting it"],
+      correctIndex: 1,
+      explain: "Examples are one of the strongest prompting techniques.",
+    },
+  ]}
+/>

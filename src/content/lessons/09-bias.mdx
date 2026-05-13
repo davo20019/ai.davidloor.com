@@ -1,0 +1,93 @@
+---
+title: "Bias: AI learns from us, including our mistakes"
+summary: Why a model trained on human text can repeat very human unfairness.
+module: 3
+order: 2
+minutes: 5
+---
+import BiasMirror from "../../components/interactive/BiasMirror.tsx";
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+## A garbage-in, garbage-out problem
+
+An LLM learns from human writing, books, websites, conversations. Humans are amazing. Humans are also unfair, sometimes without even meaning to be.
+
+So the model picks up our patterns. The good ones *and* the unfair ones.
+
+## A few real examples
+
+- An old AI used to translate "the nurse" as "she" and "the doctor" as "he," because that's how most people had written it. The model wasn't being mean. It was just *averaging humans*.
+- Image-generators have given doctors lab coats and patients tea cups, even when the prompt didn't say anything about gender or age.
+- Resume-screening AIs have been caught ranking certain names lower, just because of patterns in past hiring data.
+
+In every case, **the AI is a mirror.** A blurry one. It reflects what it was trained on.
+
+## "Bias" doesn't only mean racism or sexism
+
+It just means *the AI tilts in a direction it didn't have to.* Examples:
+
+- Always replying in American English.
+- Always assuming "we" means USA.
+- Defaulting to formal, business-y answers.
+- Being extra careful about some topics but not others.
+
+These aren't crimes, but they're worth noticing. Bias is *anywhere* the model leans without you asking it to.
+
+## What's being done about it
+
+- **Better data.** Train on a wider variety of voices and viewpoints.
+- **Fine-tuning** (extra training after the main training). Teach the model to be more balanced once it's already learned the basics.
+- **Guardrails.** Catch unfair output before it reaches you.
+- **Transparency.** Companies publish a kind of "report card" for each model, describing what it's good at and what to watch out for.
+
+It's a hard, ongoing problem, kind of like teaching a kid to be fair.
+
+## See the lean for yourself
+
+Below are a few prompts where most AI models lean in a predictable direction. Guess which way *you* think the AI will go, then reveal the actual distribution.
+
+<BiasMirror client:visible />
+
+## Your superpower
+
+You can *notice*. When an AI's answer feels one-sided, ask it again from another angle. "What's the case for the opposite?" or "How would someone from a different background see this?" The AI usually has those views too, they just weren't the *most likely* next words the first time.
+
+<Quiz
+  client:visible
+  slug="09-bias"
+  questions={[
+    {
+      prompt: "Why might an AI have biases?",
+      choices: [
+        "Because it has feelings",
+        "Because it learns from human writing, which contains human biases",
+        "Because of computer bugs",
+        "Because of the internet's wifi",
+      ],
+      correctIndex: 1,
+      explain: "The model averages patterns in its training data, including unfair ones.",
+    },
+    {
+      prompt: "Which of these is a form of bias?",
+      choices: [
+        "Defaulting to one language or culture without being asked",
+        "Stereotyped translations like 'nurse → she, doctor → he'",
+        "Always answering in a formal voice",
+        "All of the above",
+      ],
+      correctIndex: 3,
+      explain: "Any unrequested lean, gender, culture, tone, counts as bias.",
+    },
+    {
+      prompt: "What's a smart move when an AI's answer feels one-sided?",
+      choices: [
+        "Trust it anyway",
+        "Ask it to consider another perspective",
+        "Delete the app",
+        "Turn it off and on again",
+      ],
+      correctIndex: 1,
+      explain: "Re-prompting from another angle usually surfaces views the first answer skipped.",
+    },
+  ]}
+/>

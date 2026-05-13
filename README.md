@@ -1,43 +1,65 @@
-# Astro Starter Kit: Minimal
+# ai.davidloor.com
 
-```sh
-npm create astro@latest -- --template minimal
+A free, hands-on mini-course on how AI and large language models actually work, written in plain language with live interactive demos.
+
+Built with **Astro 6** + **React** + **MDX** + **Tailwind v4**. Deployed to **Cloudflare Workers** with the Workers AI binding for the live LLM and embeddings demos.
+
+## Local development
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open `http://localhost:4321`. The dev server is wired to real Cloudflare Workers AI (remote), that's required for `/api/chat` and `/api/embed` to actually respond. It will consume your free Workers AI quota.
 
-## 🚀 Project Structure
+## Deploy
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
+npx wrangler deploy
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The worker is named `ai-davidloor`. After the first deploy, bind the custom domain in the Cloudflare dashboard:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. **Workers & Pages → `ai-davidloor` → Settings → Domains & Routes → Add → Custom Domain.**
+2. Enter `ai.davidloor.com`. Cloudflare creates the CNAME automatically because the `davidloor.com` zone already lives in your account.
+3. SSL provisions in ~30 seconds.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Project map
 
-## 🧞 Commands
+```
+src/
+├── content/lessons/             10 MDX lessons (frontmatter: title, summary, module, order, minutes)
+├── components/interactive/      React islands: Tokenizer, Playground, TemperatureDemo, EmbeddingMap, Quiz
+├── layouts/                     BaseLayout, LessonLayout
+├── lib/progress.ts              localStorage progress helpers
+├── pages/
+│   ├── index.astro              course outline
+│   ├── about.astro
+│   ├── lessons/[...slug].astro  prerendered lesson pages
+│   └── api/{chat,embed}.ts      Workers AI proxy endpoints
+└── styles/global.css            Tailwind v4 theme tokens
+```
 
-All commands are run from the root of the project, from a terminal:
+## Adding a lesson
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Drop a new `src/content/lessons/NN-slug.mdx` with frontmatter:
 
-## 👀 Want to learn more?
+```mdx
+---
+title: My new lesson
+summary: One-line summary.
+module: 2
+order: 5
+minutes: 4
+---
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+import Quiz from "../../components/interactive/Quiz.tsx";
+
+Lesson body here.
+
+<Quiz client:visible slug="NN-slug" questions={[ ... ]} />
+```
+
+The course outline and prev/next nav update automatically.

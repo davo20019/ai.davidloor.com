@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9e7ff"/>
+      <stop offset="60%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#ffd86b"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a73f5"/>
+      <stop offset="100%" stop-color="#1f44a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="120" cy="120" r="180" fill="#b8d2ff" opacity="0.55"/>
+  <circle cx="1080" cy="540" r="220" fill="#ffc233" opacity="0.4"/>
+  <g transform="translate(80,100)">
+    <rect x="0" y="0" width="86" height="86" rx="22" fill="url(#brand)"/>
+    <text x="43" y="60" text-anchor="middle"
+          font-family="Fredoka, Nunito, system-ui, sans-serif"
+          font-size="48" font-weight="800" fill="#ffffff" letter-spacing="-2">aī</text>
+    <text x="110" y="56" font-family="Fredoka, Nunito, system-ui, sans-serif"
+          font-size="34" font-weight="700" fill="#14213d">ai.davidloor.com</text>
+  </g>
+  <g transform="translate(80,240)">
+    <text font-family="Fredoka, Nunito, system-ui, sans-serif"
+          font-size="96" font-weight="800" fill="#14213d" letter-spacing="-3">
+      <tspan x="0" dy="0">Learn how </tspan><tspan fill="#2956d6">AI</tspan>
+      <tspan x="0" dy="110">really works.</tspan>
+    </text>
+    <text x="0" y="500" font-family="Nunito, system-ui, sans-serif"
+          font-size="34" font-weight="600" fill="#14213d" opacity="0.7">
+      A free, interactive mini-course. Ten lessons. Real demos.
+    </text>
+  </g>
+</svg>

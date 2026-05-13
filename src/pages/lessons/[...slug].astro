@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from "astro:content";
+import LessonLayout from "../../layouts/LessonLayout.astro";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const lessons = await getCollection("lessons");
+  return lessons.map((l) => ({ params: { slug: l.id }, props: { lesson: l } }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+---
+<LessonLayout frontmatter={lesson.data} slug={lesson.id}>
+  <Content />
+</LessonLayout>

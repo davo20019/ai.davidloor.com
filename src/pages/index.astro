@@ -1,17 +1,162 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 
+const lessons = (await getCollection("lessons")).sort(
+  (a, b) => a.data.module * 100 + a.data.order - (b.data.module * 100 + b.data.order)
+);
+const modules = [
+  { id: 1, name: "What is AI?",            color: "bg-brand-600",   ring: "ring-brand-200" },
+  { id: 2, name: "How LLMs actually work", color: "bg-mint-500",    ring: "ring-mint-300"  },
+  { id: 3, name: "Strengths & limits",     color: "bg-coral-500",   ring: "ring-coral-400/40" },
+  { id: 4, name: "AI that does things",    color: "bg-sun-500",     ring: "ring-sun-300"   },
+  { id: 5, name: "Beyond text",            color: "bg-orchid-500",  ring: "ring-orchid-300" },
+];
+
+const stats = [
+  { kpi: "16",  label: "lessons",       hint: "≈ 85 minutes total" },
+  { kpi: "13",  label: "live demos",    hint: "Real AI in your browser" },
+  { kpi: "0",   label: "jargon",        hint: "Plain words, no math" },
+  { kpi: "$0",  label: "always free",   hint: "No sign-up, no ads" },
+];
+
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://ai.davidloor.com";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": `${site}/#course`,
+      name: "Learn how AI works",
+      description:
+        "A free, interactive mini-course on how AI and large language models actually work. Includes a live tokenizer, an LLM playground, a temperature dial, and an embeddings visualizer.",
+      url: site,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      educationalLevel: "Beginner",
+      learningResourceType: "Course",
+      provider: {
+        "@type": "Person",
+        name: "David Loor",
+        url: "https://davidloor.com",
+      },
+      author: {
+        "@type": "Person",
+        name: "David Loor",
+        url: "https://davidloor.com",
+      },
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        courseMode: "online",
+        courseWorkload: "PT45M",
+        instructor: { "@type": "Person", name: "David Loor" },
+      },
+      hasPart: lessons.map((l, i) => ({
+        "@type": "LearningResource",
+        position: i + 1,
+        name: l.data.title,
+        description: l.data.summary,
+        url: `${site}/lessons/${l.id}`,
+        timeRequired: `PT${l.data.minutes}M`,
+      })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site}/#website`,
+      url: site,
+      name: "ai.davidloor.com",
+      description: "Learn how AI works — a free, interactive course.",
+      inLanguage: "en",
+      publisher: { "@type": "Person", name: "David Loor", url: "https://davidloor.com" },
+    },
+  ],
+};
 ---
+<BaseLayout
+  title="Learn how AI works: an interactive course | ai.davidloor.com"
+  description="A free, hands-on mini-course on how AI and large language models actually work. Play with a tokenizer, a real LLM, a temperature dial, and embeddings, no sign-up needed."
+  current="home"
+  jsonLd={jsonLd}
+>
+  <section class="max-w-5xl mx-auto px-5 pt-20 pb-12">
+    <span class="kicker">A free, hands-on mini-course</span>
+    <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-[1.02] mt-5">
+      Learn how <span class="text-brand-600">AI</span> really works.
+      <br/>Play with it. Then you'll <span class="text-coral-500">never</span> be fooled by it.
+    </h1>
+    <p class="mt-6 text-xl text-ink/70 max-w-2xl">
+      Sixteen short, friendly lessons. Each one has a real thing you can poke at, a tokenizer, a temperature dial, a real AI you can talk to, an agent calling a tool, an image generator, a reasoning model thinking out loud. Built for curious humans of any age.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={`/lessons/${lessons[0]?.id}`} class="btn text-lg">Start the course →</a>
+      <a href="#course" class="btn-ghost btn text-lg">See all lessons</a>
+    </div>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+    <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-14 list-none p-0">
+      {stats.map((s) => (
+        <li class="card p-5">
+          <div class="font-display text-4xl font-extrabold text-brand-600 tabular-nums leading-none">{s.kpi}</div>
+          <div class="mt-2 font-bold">{s.label}</div>
+          <div class="text-ink/60 text-sm">{s.hint}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="course" class="max-w-5xl mx-auto px-5 py-12">
+    <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-2">The course</h2>
+    <p class="text-ink/70 mb-10">Your progress is saved in this browser, no account, no email.</p>
+
+    <div class="space-y-12">
+      {modules.map((m) => (
+        <section id={`module-${m.id}`} aria-labelledby={`module-${m.id}-heading`}>
+          <div class="flex items-center gap-3 mb-5">
+            <span class={`grid place-items-center w-11 h-11 rounded-2xl ${m.color} text-white font-display font-extrabold tabular-nums text-lg`} aria-hidden="true">{m.id.toString().padStart(2,"0")}</span>
+            <h3 id={`module-${m.id}-heading`} class="font-display text-2xl font-bold">{m.name}</h3>
+          </div>
+          <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 list-none p-0">
+            {lessons.filter((l) => l.data.module === m.id).map((l) => (
+              <li>
+                <a
+                  href={`/lessons/${l.id}`}
+                  data-lesson={l.id}
+                  class="lesson-card card p-5 hover:-translate-y-0.5 transition flex items-start gap-4"
+                >
+                  <span class={`grid place-items-center shrink-0 w-12 h-12 rounded-xl ${m.color} text-white font-display font-extrabold tabular-nums text-lg`} aria-hidden="true">
+                    {String(l.data.order).padStart(2, "0")}
+                  </span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-xs font-bold uppercase tracking-wider text-ink/45">Lesson {l.data.order}</span>
+                      <span class="check-dot hidden text-mint-500 text-sm font-bold">complete</span>
+                    </div>
+                    <div class="font-display text-lg font-bold leading-snug">{l.data.title}</div>
+                    <div class="text-ink/60 text-sm mt-1">{l.data.summary}</div>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import { allCompleted } from "../lib/progress";
+    function paint() {
+      const done = new Set(allCompleted());
+      document.querySelectorAll("[data-lesson]").forEach((el) => {
+        const slug = (el as HTMLElement).dataset.lesson!;
+        const dot = el.querySelector(".check-dot");
+        if (dot) dot.classList.toggle("hidden", !done.has(slug));
+        el.classList.toggle("ring-2", done.has(slug));
+        el.classList.toggle("ring-mint-400", done.has(slug));
+      });
+    }
+    paint();
+    window.addEventListener("aidl:progress", paint);
+    window.addEventListener("storage", paint);
+  </script>
+</BaseLayout>
