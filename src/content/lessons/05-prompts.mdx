@@ -3,7 +3,7 @@ title: "Prompts: how to talk to an AI"
 summary: The way you ask is half the answer. Try it with a real model.
 module: 2
 order: 2
-minutes: 5
+minutes: 7
 ---
 import Playground from "../../components/interactive/Playground.tsx";
 import Quiz from "../../components/interactive/Quiz.tsx";
@@ -14,11 +14,28 @@ Your **prompt** is the words you type. The AI's reply is its best guess at what 
 
 Because the AI is a "next-word guesser," small changes in *how* you ask change *what* you get. A lot.
 
+## The three layers of a prompt
+
+When you chat with an AI, you're usually not the only voice it's hearing. There are *three* prompts stacked on top of each other:
+
+1. **System prompt** (the AI's hidden instructions).
+   The company that built the chat app writes this. You never see it. It says things like *"You are a helpful assistant. Be polite. Don't help with anything dangerous. Today's date is..."* It's why ChatGPT, Claude, and Gemini feel a little different out of the box, even when you ask the same question.
+
+2. **Custom instructions** (your saved preferences).
+   Most chat apps let you save a short note about yourself that gets quietly added to every conversation. Things like *"I'm a 5th-grade teacher. Always explain at that level."* or *"Reply in Spanish unless I ask otherwise."* You write this once; it sticks.
+
+3. **User prompt** (what you type right now).
+   This is the message you just sent.
+
+The model reads all three together, then writes its reply. That's why two people asking *"what's a good dinner?"* in different apps can get wildly different answers.
+
 ## Three rules of thumb
 
 1. **Be specific.** "Write something" → blah. "Write a two-sentence bedtime story about a lonely cloud" → cute.
-2. **Give it a job.** "You are a patient math tutor explaining to a curious kid" → way better answers.
+2. **Give it a job.** "You are a patient math tutor explaining to a curious kid" → way better answers. (This is basically writing your own little system prompt.)
 3. **Show, don't just tell.** Give an example of what you want.
+
+Getting good at this set of skills, finding the right way to phrase things so the AI gives you what you actually want, is called **prompt engineering**. Despite the fancy name, it's mostly: *be clear, give context, give examples, and try again.*
 
 ## Try it
 
@@ -54,6 +71,39 @@ The model doesn't *change*. Only your prompt does. And yet the answer is totally
       ],
       correctIndex: 2,
       explain: "Specific instructions, audience, and format usually beat vague ones.",
+    },
+    {
+      prompt: "What is a 'system prompt'?",
+      choices: [
+        "An error message",
+        "Hidden instructions the chat app gives the AI before you say anything",
+        "Your password",
+        "The first word in your prompt",
+      ],
+      correctIndex: 1,
+      explain: "System prompts are the AI's behind-the-scenes guidelines, set by whoever built the app.",
+    },
+    {
+      prompt: "What are 'custom instructions'?",
+      choices: [
+        "Special commands only developers can use",
+        "A saved note about you that gets added to every conversation",
+        "Premium features",
+        "Voice commands",
+      ],
+      correctIndex: 1,
+      explain: "Custom instructions let you tell the AI once who you are or how you want it to reply, and have that apply every time.",
+    },
+    {
+      prompt: "What's 'prompt engineering'?",
+      choices: [
+        "Building a new AI model",
+        "The skill of phrasing prompts so the AI gives you what you really want",
+        "Coding in Python",
+        "Cracking AI passwords",
+      ],
+      correctIndex: 1,
+      explain: "Despite the name, it's mostly: be clear, give context, give examples, iterate.",
     },
     {
       prompt: "If you give the AI an example of the kind of answer you want, that is called…",
