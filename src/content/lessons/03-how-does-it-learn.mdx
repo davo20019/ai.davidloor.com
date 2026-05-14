@@ -3,7 +3,7 @@ title: How does an LLM learn?
 summary: A peek inside "training", how billions of guesses become a knowing-ish AI.
 module: 1
 order: 3
-minutes: 5
+minutes: 6
 ---
 import Quiz from "../../components/interactive/Quiz.tsx";
 
@@ -24,6 +24,11 @@ Training works like this:
 5. Nudge its inner knobs so next time it does a little better.
 
 Now do that **trillions of times** with text from books, websites, conversations, code. Slowly, the model gets eerily good at the game.
+
+### Two real names you'll hear
+
+- The number that measures how wrong each guess was is called the **loss**. Big miss = high loss. Perfect guess = zero loss. Training is just: *keep making the loss smaller.*
+- The math trick used to figure out which knobs to turn (and how much) is called **gradient descent**. You can picture the loss as a hilly landscape; gradient descent always takes a small step downhill.
 
 ## Two stages
 
@@ -78,6 +83,28 @@ That's why only a handful of companies make the biggest LLMs. But once it's trai
       ],
       correctIndex: 2,
       explain: "Training a big LLM needs massive data, expensive hardware, and weeks of compute time.",
+    },
+    {
+      prompt: "What's the 'loss' during training?",
+      choices: [
+        "How much money the company is losing",
+        "A number that says how wrong each guess was",
+        "How many tokens the model forgot",
+        "The model's confidence",
+      ],
+      correctIndex: 1,
+      explain: "Loss measures how off each prediction is. Training makes the loss smaller, step by step.",
+    },
+    {
+      prompt: "What is 'gradient descent'?",
+      choices: [
+        "A way to make the model smaller",
+        "The systematic method for nudging the model's knobs downhill on the loss landscape",
+        "A type of GPU",
+        "A new programming language",
+      ],
+      correctIndex: 1,
+      explain: "Gradient descent always takes a small step in the direction that reduces loss.",
     },
   ]}
 />

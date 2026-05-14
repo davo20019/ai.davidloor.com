@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-50:  #eef5ff;
   --color-brand-100: #d9e7ff;
@@ -32,70 +32,69 @@
   --color-orchid-600: #6f37c0;
 
   --color-ink: #14213d;
-  --color-paper: #fffaf0;
+  --color-paper: #fafaf7;
 }
 
-html { font-family: var(--font-body); }
+html { font-family: var(--font-body); font-feature-settings: "ss01", "cv11"; }
 body {
-  background:
-    radial-gradient(900px 600px at 10% -10%, color-mix(in oklab, var(--color-brand-200) 60%, transparent), transparent),
-    radial-gradient(700px 500px at 110% 10%, color-mix(in oklab, var(--color-sun-300) 50%, transparent), transparent),
-    var(--color-paper);
+  background: var(--color-paper);
   color: var(--color-ink);
   min-height: 100dvh;
 }
-h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+h1 { font-family: var(--font-display); letter-spacing: -0.025em; }
+h2, h3 { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.015em; }
 
 .card {
   background: white;
-  border-radius: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(20,33,61,0.06);
   box-shadow:
-    0 1px 0 rgba(20,33,61,0.04),
-    0 12px 30px -12px rgba(20,33,61,0.18);
+    0 1px 0 rgba(20,33,61,0.02),
+    0 6px 16px -10px rgba(20,33,61,0.12);
 }
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
+  padding: 0.7rem 1.15rem;
+  border-radius: 0.75rem;
   font-weight: 700;
-  background: var(--color-brand-500);
+  background: var(--color-brand-600);
   color: white;
   transition: transform 120ms ease, background 120ms ease;
 }
-.btn:hover { background: var(--color-brand-600); transform: translateY(-1px); }
+.btn:hover { background: var(--color-brand-700); transform: translateY(-1px); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn-ghost {
   background: transparent; color: var(--color-brand-700);
-  border: 2px solid color-mix(in oklab, var(--color-brand-500) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-brand-600) 30%, transparent);
 }
 .btn-ghost:hover { background: var(--color-brand-50); color: var(--color-brand-700); }
 
 .chip {
   display: inline-flex; align-items: baseline; gap: 0.25rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 0.6rem;
+  border-radius: 0.5rem;
   font-family: ui-monospace, "JetBrains Mono", monospace;
   font-size: 0.85rem;
   line-height: 1.4;
 }
 
-.prose-kid p { font-size: 1.125rem; line-height: 1.75; }
-.prose-kid h2 { font-size: 2rem; margin-top: 2rem; }
-.prose-kid h3 { font-size: 1.4rem; margin-top: 1.5rem; }
+.prose-kid p { font-size: 1.0625rem; line-height: 1.7; }
+.prose-kid h2 { font-size: 1.625rem; margin-top: 2.25rem; }
+.prose-kid h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 .prose-kid ul { list-style: disc; padding-left: 1.5rem; }
-.prose-kid li { margin: 0.35rem 0; font-size: 1.1rem; }
+.prose-kid li { margin: 0.3rem 0; font-size: 1.0625rem; }
 .prose-kid strong { color: var(--color-brand-700); }
 
 .kicker {
   display: inline-block;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 700;
-  padding: 0.25rem 0.7rem;
-  border-radius: 9999px;
-  background: var(--color-sun-300);
-  color: var(--color-ink);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }

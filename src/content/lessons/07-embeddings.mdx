@@ -35,11 +35,13 @@ Embeddings power:
 
 ## How "close" is measured
 
-The trick we use to measure closeness is called **cosine similarity**. Don't worry about the name. It just compares two of those long number lists and gives you back a single score:
+The trick we use to measure closeness is called **cosine similarity**. It compares two of those long number lists and gives you back a single score:
 
 - **+1** means *almost identical meaning*.
 - **0** means *totally unrelated*.
 - **−1** means *opposite meaning*.
+
+In one line, the formula is just `(a · b) / (|a| × |b|)`. The top part, `a · b`, is called the **dot product**: multiply each pair of matching numbers, then add them all up. The bottom part divides by how long each vector is, so we end up comparing *direction*, not size. (You don't need to memorize this; just know "dot product" is the math word for "how much do these two vectors point the same way.")
 
 Pick any two sources below. We turn each one into its embedding (a real list of numbers from a real model), and then compute the similarity score. Try comparing a roller coaster review with itself, then with a cookie recipe.
 
@@ -90,6 +92,17 @@ Try it. Add a few words. The picture should look like clouds, animals near anima
       choices: ["Search", "Recommendations", "AI memory", "All of the above"],
       correctIndex: 3,
       explain: "Embeddings are everywhere modern AI needs to compare meaning.",
+    },
+    {
+      prompt: "What is the 'dot product' of two vectors?",
+      choices: [
+        "The angle between them",
+        "Multiply matching numbers, then add them all up",
+        "The longer of the two vectors",
+        "The difference between them",
+      ],
+      correctIndex: 1,
+      explain: "Dot product is the core ingredient of cosine similarity: how much the two vectors point the same way.",
     },
   ]}
 />

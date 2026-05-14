@@ -3,7 +3,7 @@ title: "Temperature: the AI's dice"
 summary: Why the same question can get different answers. Turn the dial yourself.
 module: 2
 order: 3
-minutes: 7
+minutes: 8
 ---
 import TemperatureDemo from "../../components/interactive/TemperatureDemo.tsx";
 import SamplingControls from "../../components/interactive/SamplingControls.tsx";
@@ -11,7 +11,9 @@ import Quiz from "../../components/interactive/Quiz.tsx";
 
 ## The AI rolls dice
 
-Remember how an LLM picks the next word? It doesn't usually pick *the* most likely word, it picks *a* likely word, weighted by how likely it is. That's a small dice roll.
+Remember how an LLM picks the next word? Before it picks, it does some quick math: it gives a score to **every word in its vocabulary** (its full list of possible tokens, often around 100,000 of them). The raw scores are called **logits**. Then a step called **softmax** squishes those scores into real probabilities that all add up to 1, like *"mat: 32%, floor: 16%, couch: 12%, ..."*. That whole table is called a **probability distribution**.
+
+The model then *samples* one word from that distribution. That's the dice roll. If you turn dice-rolling off completely and always pick the single most likely word, that's called **argmax** or **greedy decoding**, it's what you get at temperature 0.
 
 **Temperature** is a number that controls how spicy that dice roll is.
 
@@ -61,6 +63,28 @@ Because of the dice roll, an LLM can give a confident answer that's *almost righ
   client:visible
   slug="06-temperature"
   questions={[
+    {
+      prompt: "What does the model produce *before* picking the next word?",
+      choices: [
+        "A single word",
+        "A probability distribution: a score for every word in its vocabulary",
+        "A list of search results",
+        "Nothing, it just guesses randomly",
+      ],
+      correctIndex: 1,
+      explain: "The model outputs a probability for every possible next word, then samples one.",
+    },
+    {
+      prompt: "What does 'argmax' (or 'greedy decoding') mean?",
+      choices: [
+        "Always pick the single most likely next word, no dice roll",
+        "Pick the longest word",
+        "A type of GPU",
+        "Pick the rarest word",
+      ],
+      correctIndex: 0,
+      explain: "Argmax = no randomness. Equivalent to temperature 0. Safest, most boring.",
+    },
     {
       prompt: "What does temperature control?",
       choices: [

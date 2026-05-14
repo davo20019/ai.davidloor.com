@@ -25,6 +25,8 @@ Inside, a reasoning model does the same thing you do when a math problem is hard
 
 That scratch pad is sometimes hidden (o3), sometimes shown (DeepSeek R1's `<think>` tags), sometimes a separate inspectable block (Claude). But the principle is the same: **spend more compute *thinking* before committing to an answer.**
 
+The technique of having the model write out its reasoning step-by-step (visibly or privately) has a name: **chain of thought**, often shortened to **CoT**. You can even *ask* a non-reasoning model to do it yourself, by adding "Let's think step by step" to your prompt. It's a small phrase with a big effect on hard problems.
+
 It's the difference between blurting out the first thing that comes to mind and pausing to actually work it through.
 
 ## See the difference
@@ -100,6 +102,17 @@ This is one of the biggest shifts in AI since LLMs themselves arrived. It also p
       ],
       correctIndex: 1,
       explain: "Thinking tokens are slower and billable, even when you never see them.",
+    },
+    {
+      prompt: "What's 'chain of thought' (CoT)?",
+      choices: [
+        "A type of GPU",
+        "Having the model write out its reasoning step-by-step before the final answer",
+        "A blockchain for AI",
+        "A way to chain multiple AIs together",
+      ],
+      correctIndex: 1,
+      explain: "Chain of thought is the underlying technique behind reasoning models: write out the work, then answer.",
     },
   ]}
 />
